@@ -9,6 +9,8 @@ namespace Server.Data
 	public class ServerConfig
 	{
 		public string dataPath { get; set; }
+
+		public string connectionString;
 	}
 
 	public class ConfigManager

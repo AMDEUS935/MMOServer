@@ -46,6 +46,21 @@ class PacketHandler
 	{
 		S_Die diePacket = packet as S_Die;
 	}
+
+	public static void S_LoginHandler(PacketSession session, IMessage packet)
+	{
+		S_Login loginPacket = packet as S_Login;
+	}
+
+	public static void S_ConnectedHandler(PacketSession session, IMessage packet)
+	{
+
+	}
+
+	public static void S_CreatePlayerHandler(PacketSession session, IMessage packet)
+	{
+		S_CreatePlayer createPlayerPacket = (S_CreatePlayer)packet;
+	}
 }
 
 

@@ -10,11 +10,14 @@ using Server.Game;
 
 namespace Server
 {
-	public class ClientSession : PacketSession
+	public partial class ClientSession : PacketSession
 	{
+		public PlayerServerState ServerState { get; private set; } = PlayerServerState.ServerStateLogin;
+
 		public Player MyPlayer { get; set; }
         public int SessionId { get; set; }
 
+		#region Network
 		public void Send(IMessage packet)
 		{
 			string msgName = packet.Descriptor.Name.Replace("_", string.Empty);
@@ -32,23 +35,8 @@ namespace Server
 
 		public override void OnConnected(EndPoint endPoint)
 		{
-			MyPlayer = ObjectManager.Instance.Add<Player>();
-			{
-				MyPlayer.Info.Name = $"Player{MyPlayer.Info.ObjectId}";	
-				MyPlayer.Info.PosInfo.State = CreatureState.Idle;
-				MyPlayer.Info.PosInfo.MoveDir = MoveDir.Down;
-				MyPlayer.Info.PosInfo.PosX = 0;
-				MyPlayer.Info.PosInfo.PosY = 0;
-
-				StatInfo stat = null;
-				DataManager.StatDict.TryGetValue(1, out stat);
-				MyPlayer.Stat.MergeFrom(stat);
-
-				MyPlayer.Session = this;
-            }
-            //RoomManager.Instance.Find(1).EnterGame(MyPlayer);
-			GameRoom room = RoomManager.Instance.Find(1);
-			room.Push(room.EnterGame, MyPlayer, true);
+			S_Connected connectedPacket = new S_Connected();
+			Send(connectedPacket);
 		}
 
         public override void OnRecvPacket(ArraySegment<byte> buffer)
@@ -69,5 +57,6 @@ namespace Server
 		{
 			//Console.WriteLine($"Transferred bytes: {numOfBytes}");
 		}
+		#endregion
 	}
 }

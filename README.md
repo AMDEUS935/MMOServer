@@ -36,7 +36,7 @@ MMObeta/
 
 ## 실행 방법
 
-> **개발 환경**: .NET Core 3.1, Unity 2019.4
+> **개발 환경**: .NET Core 10, Unity 2019.4
 
 1. Server 폴더의 솔루션 파일을 Visual Studio로 열기
 2. **Server** 프로젝트를 시작 프로젝트로 설정 후 실행
