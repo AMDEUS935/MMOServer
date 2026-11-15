@@ -115,6 +115,7 @@ namespace ServerCore
 			try
 			{
 				bool pending = _socket.SendAsync(_sendArgs);
+				
 				if (pending == false)
 					OnSendCompleted(null, _sendArgs);
 			}
@@ -159,6 +160,7 @@ namespace ServerCore
 				return;
 
 			_recvBuffer.Clean();
+
 			ArraySegment<byte> segment = _recvBuffer.WriteSegment;
 			_recvArgs.SetBuffer(segment.Array, segment.Offset, segment.Count);
 
@@ -190,6 +192,7 @@ namespace ServerCore
 
 					// 컨텐츠 쪽으로 데이터를 넘겨주고 얼마나 처리했는지 받는다
 					int processLen = OnRecv(_recvBuffer.ReadSegment);
+
 					if (processLen < 0 || _recvBuffer.DataSize < processLen)
 					{
 						Disconnect();
