@@ -15,6 +15,7 @@ namespace Server.DB
 		// 다루는 테이블 목록 (계정,플레이어)
 		public DbSet<AccountDb> Accounts { get; set; }
 		public DbSet<PlayerDb> Players { get; set; }
+		public DbSet<ItemDb> Items { get; set; }
 
 		// 학습용 로깅 도구 (콘솔로 출력)
 		static readonly ILoggerFactory _logger = LoggerFactory.Create(builder => { builder.AddConsole(); });

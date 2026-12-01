@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Server.Data;
 using Server.DB;
 using Server.Game;
+using Server.Game.Item;
 using Server.Game.Object;
 using Server.Game.Room;
 using Server.Utills;
@@ -98,6 +99,7 @@ namespace Server
 			if (ServerState != PlayerServerState.ServerStateLobby)
 				return;
 
+			// 로비플레이어를 메모리에 넣어두고있었기 때문에 다른플레이어의 아이템을 들고오지 못하게 방지 => 해킹이슈 방지
 			LobbyPlayerInfo playerInfo = LobbyPlayers.Find(p => p.Name == enterGamePacket.Name);
 			
 			if (playerInfo == null)
@@ -113,6 +115,32 @@ namespace Server
 				MyPlayer.Info.PosInfo.PosY = 0;
 				MyPlayer.Stat.MergeFrom(playerInfo.StatInfo);
 				MyPlayer.Session = this;
+
+				// 아이템 리스트 패킷 생성
+				S_ItemList itemListPacket = new S_ItemList();
+
+				// 아이템 목록을 불러오기
+				using (AppDbContext db = new AppDbContext())
+				{
+					List<ItemDb> items = db.Items.Where(i => i.OwnerDbId == playerInfo.PlayerDbId)
+						.ToList();
+
+					foreach (ItemDb itemDb in items)
+					{
+						Item item = Item.MakeItem(itemDb);
+
+						if(item != null)
+						{
+							MyPlayer.Inven.Add(item);
+
+							ItemInfo info = new ItemInfo();
+							info.MergeFrom(item.Info);
+							itemListPacket.Items.Add(info);
+						}
+					}
+				}
+				// 아이템리스트 패킷 전달
+				Send(itemListPacket);
 			}
 
 			ServerState = PlayerServerState.ServerStateGame;

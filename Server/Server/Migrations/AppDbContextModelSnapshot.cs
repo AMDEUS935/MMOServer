@@ -41,6 +41,33 @@ namespace Server.Migrations
                     b.ToTable("Account");
                 });
 
+            modelBuilder.Entity("Server.DB.DataModel+ItemDb", b =>
+                {
+                    b.Property<int>("ItemDbId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemDbId"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OwnerDbId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TemplateId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ItemDbId");
+
+                    b.HasIndex("OwnerDbId");
+
+                    b.ToTable("Item");
+                });
+
             modelBuilder.Entity("Server.DB.DataModel+PlayerDb", b =>
                 {
                     b.Property<int>("PlayerDbId")
@@ -84,6 +111,15 @@ namespace Server.Migrations
                     b.ToTable("Player");
                 });
 
+            modelBuilder.Entity("Server.DB.DataModel+ItemDb", b =>
+                {
+                    b.HasOne("Server.DB.DataModel+PlayerDb", "Owner")
+                        .WithMany("Items")
+                        .HasForeignKey("OwnerDbId");
+
+                    b.Navigation("Owner");
+                });
+
             modelBuilder.Entity("Server.DB.DataModel+PlayerDb", b =>
                 {
                     b.HasOne("Server.DB.DataModel+AccountDb", "Account")
@@ -98,6 +134,11 @@ namespace Server.Migrations
             modelBuilder.Entity("Server.DB.DataModel+AccountDb", b =>
                 {
                     b.Navigation("Players");
+                });
+
+            modelBuilder.Entity("Server.DB.DataModel+PlayerDb", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

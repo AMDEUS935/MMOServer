@@ -61,6 +61,11 @@ class PacketHandler
 	{
 		S_CreatePlayer createPlayerPacket = (S_CreatePlayer)packet;
 	}
+
+	public static void S_ItemListHandler(PacketSession session, IMessage packet)
+	{
+
+	}
 }
 
 
