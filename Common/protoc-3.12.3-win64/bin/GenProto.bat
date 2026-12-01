@@ -5,7 +5,13 @@ IF ERRORLEVEL 1 (
     EXIT
 )
 
-START ../../../Server/PacketGenerator/bin/PacketGenerator.exe ./Protocol.proto
+..\..\..\Server\PacketGenerator\bin\PacketGenerator.exe ./Protocol.proto
+IF ERRORLEVEL 1 (
+    echo [ERROR] PacketGenerator ERROR!
+    PAUSE
+    EXIT
+)
+
 XCOPY /Y Protocol.cs "../../../Client/Assets/Scripts/Packet\"
 XCOPY /Y Protocol.cs "../../../Server/Server/Packet\"
 XCOPY /Y Protocol.cs "../../../Server/DummyClient/Packet\"
